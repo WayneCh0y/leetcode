@@ -11,7 +11,7 @@ class Solution:
                     total += num
             return split <= k
 
-        l, r = max(nums), 10**9
+        l, r = max(nums), sum(nums)
         res = 0
         while l <= r:
             mi = (l + r) // 2
