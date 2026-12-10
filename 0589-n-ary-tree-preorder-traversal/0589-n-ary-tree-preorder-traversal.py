@@ -7,12 +7,12 @@ class Node:
 """
 class Solution:
     def preorder(self, root: 'Node') -> List[int]:
+        if root is None:
+            return []
         res = []
-        def dfs(node):
-            if node is None:
-                return 
+        stack = [root]
+        while stack:
+            node = stack.pop()
             res.append(node.val)
-            for child in node.children:
-                dfs(child)
-        dfs(root)
+            stack.extend(reversed(node.children))
         return res
