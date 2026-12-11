@@ -1,5 +1,6 @@
 class Solution:
     def validPalindrome(self, s: str) -> bool:
+        @cache
         def f(l, r, k):
             if l >= r:
                 return True
