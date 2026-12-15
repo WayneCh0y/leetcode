@@ -1,23 +1,12 @@
-class Solution(object):
-    def searchInsert(self, nums, target):
-        """
-        :type nums: List[int]
-        :type target: int
-        :rtype: int
-        """
-
-        n = len(nums)
-        lo, hi = 0, n-1
-        res = 0
-
-        while lo <= hi:
-            mid = (lo + hi) // 2
-            res = mid
-            if nums[mid] == target:
-                return mid
-            elif nums[mid] < target:
-                lo = mid + 1
+class Solution:
+    def searchInsert(self, nums: list[int], target: int) -> int:
+        l, r = 0, len(nums)-1
+        while l <= r:
+            mi = (l+r) // 2
+            if nums[mi] == target:
+                return mi
+            if nums[mi] > target:
+                r = mi-1
             else:
-                hi = mid - 1
-
-        return lo
+                l = mi+1
+        return l
