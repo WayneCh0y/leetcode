@@ -4,16 +4,16 @@ class Solution:
     def canVisitAllRooms(self, rooms: list[list[int]]) -> bool:
         n = len(rooms)
         visited = [False] * n
-        # We always start at room 0
-        visited[0] = True
         queue = deque([0])
-        counter = 1
 
         while queue:
-            node = queue.popleft()
-            for out in rooms[node]:
-                if not visited[out]:
-                    visited[out] = True
-                    counter += 1
-                    queue.append(out)
-        return counter == n
+            curr = queue.popleft()
+            visited[curr] = True
+            for room in rooms[curr]:
+                if not visited[room]:
+                    queue.append(room)
+        
+        for v in visited:
+            if not v:
+                return False
+        return True
